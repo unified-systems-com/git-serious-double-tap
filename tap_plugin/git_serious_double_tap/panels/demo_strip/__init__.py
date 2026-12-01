@@ -87,7 +87,8 @@ REPO_PAGE_OVERRIDES: dict[str, str] = {"unified-systems-com/tap": "/double-tap/t
 
 # The declared reads. Node-only scans and one edge pattern, kept separate because the executor
 # will not mix them in one query. The collection-job scan is the readiness signal: the newest
-# github_core job's status and finish time are what "last successful collection" means.
+# github_core job's status, conclusion and finish time are what "last successful collection" means
+# (a job that closed `complete` and concluded `complete`, req-tap-cares-run-conclusion).
 QUERIES: dict[str, str] = {
     "repositories": "MATCH (r:github_core__github_repository) RETURN r",
     "pull_requests": "MATCH (p:github_core__pull_request) RETURN p",
@@ -790,7 +791,12 @@ def collection_status(jobs_env: dict[str, Any], *, now: datetime) -> dict[str, A
     """What the strip says about the data's freshness — three states, never two.
 
     Returns ``state`` in {``never``, ``fresh``, ``stale``, ``failed``} with the last success time,
-    the last attempt's status and time, and the human sentence the template shows.
+    the last attempt's outcome and time, and the human sentence the template shows.
+
+    Under the run convention (req-tap-cares-run-conclusion) a success is a job whose ``status`` and
+    ``conclusion`` are both ``complete``; the last attempt failed when its conclusion is ``failed``
+    (which a ``failed`` or ``abandoned`` status always carries). A ``partial`` last attempt is not a
+    success, and not a failure either: the strip goes by the age of the last success.
     """
     jobs = [
         _data(n)
@@ -812,15 +818,18 @@ def collection_status(jobs_env: dict[str, Any], *, now: datetime) -> dict[str, A
         }
     finished.sort(key=lambda item: item[1])
     successes = [
-        moment for job, moment in finished if str(job.get("status")) == "SUCCESSFUL"
+        moment
+        for job, moment in finished
+        if str(job.get("status")) == "complete" and str(job.get("conclusion")) == "complete"
     ]
     last_success = successes[-1] if successes else None
     last_job, last_attempt = finished[-1]
-    last_status = str(last_job.get("status") or "")
+    # The last attempt's outcome in one word: its conclusion, or its status before it has one.
+    last_status = str(last_job.get("conclusion") or last_job.get("status") or "")
     # Never-succeeded outranks failed: "no data yet" is the more important thing to say.
     if last_success is None:
         state = "never"
-    elif last_status == "FAILED":
+    elif last_status == "failed":
         state = "failed"
     elif now - last_success > STALE_AFTER:
         state = "stale"
