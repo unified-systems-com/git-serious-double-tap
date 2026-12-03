@@ -9,7 +9,7 @@
       "note": "The combined `github` envelope (github_core >= v0.5.0, req-github-core-app-auth): an `app` block — a READ-ONLY GitHub App installed on the observed account (`data.owner`), minted with github_core's create-github-app skill — and/or a `pat` block — a fine-grained READ-ONLY PAT whose resource owner is the observed account, minted by hand in GitHub's UI — routed per collection source, never by preference order. Legacy `github_pat` / `github_app` envelopes still fold on read. Permissions are the union of what github_core's collection manifest declares per source; its App-permission ledger (github_app_permissions.json) is the authoritative list, and packages stay unobservable under an App credential until GitHub enables that surface for Apps."
     }
   ],
-  "description": "git-serious double-tap — the unified-systems-com INSTANCE composition: git-serious (the product, plan/product-map.md) plus the double-tap plugin that holds only what is specific to observing the organization that builds TAP. Installs the product's closure exactly as git-serious's own record does (git_core first, then identity_core, github_core, administrivia at the same pins; git_serious from its repo), then the instance plugin; seeds the product's pages, then the instance's; fires the github_core collector against unified-systems-com. The landing page is decided HERE, by the operator, per req-web-page-landing: web pins the /double-tap page by entity id with its slug as a verified assertion — git-serious alone lands on /git-serious, this composition lands on /double-tap. DEV-PHASE record: git_serious and git_serious_double_tap pin branches until each has a tagged release (req-boot-bootstrap-stage0-3); the first tagged release replaces them and drops the marker.",
+  "description": "git-serious double-tap — the unified-systems-com INSTANCE composition: git-serious (the product, plan/product-map.md) plus the double-tap plugin that holds only what is specific to observing the organization that builds TAP. Installs the product's closure exactly as git-serious's own record does (git_core first, then identity_core, github_core, administrivia at the same pins; git_serious from its repo), then the instance plugin; seeds github_core's run configurations first (tap 0.6: the collector runs, and git-serious's schedule fires, through github_core's seeded configuration), then the product's pages, then the instance's; fires the github_core collector against unified-systems-com. The landing page is decided HERE, by the operator, per req-web-page-landing: web pins the /double-tap page by entity id with its slug as a verified assertion — git-serious alone lands on /git-serious, this composition lands on /double-tap. DEV-PHASE record: git_serious and git_serious_double_tap pin branches until each has a tagged release (req-boot-bootstrap-stage0-3); the first tagged release replaces them and drops the marker.",
   "install": {
     "plugins": [
       {
@@ -18,8 +18,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/git-core-tap",
-          "rev": "v0.1.3",
-          "commit": "06dd42cb4a6a2933e7df6d94ba5150e5a28749e6"
+          "rev": "v0.2.0",
+          "commit": "877f50940d31a39aa736ab1e52cfe76811962368"
         }
       },
       {
@@ -28,8 +28,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/administrivia-tap",
-          "rev": "v0.2.4",
-          "commit": "a7326e9d12f98e53995cf62245a1237d22b996da"
+          "rev": "v0.4.0",
+          "commit": "8452d356284e4b9b9f47e2253a4dc1a36fad05ba"
         }
       },
       {
@@ -38,8 +38,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/identity-core-tap",
-          "rev": "v0.1.8",
-          "commit": "c6a1d1dc28bfd627533d3adbb3af819910d62d19"
+          "rev": "v0.2.0",
+          "commit": "3a6a695c4ef2b7f3149bd46684c6210b99d0836f"
         }
       },
       {
@@ -48,8 +48,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/compliance-core-tap",
-          "rev": "v0.8.15",
-          "commit": "d45aa0b90fcd34cc16e70030bc9740b6dd7702f7"
+          "rev": "v0.9.1",
+          "commit": "e7b30df7fc244888d8df07201c51ba1849b30cd0"
         }
       },
       {
@@ -58,8 +58,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/computing-core-tap",
-          "rev": "v0.11.2",
-          "commit": "e07aeac47a1a4d1ba65ac75bc76077e3616dcd55"
+          "rev": "v0.13.0",
+          "commit": "273aeb91d879758692980d1fb8e8f7ccd1e69ff8"
         }
       },
       {
@@ -68,8 +68,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/sigstore-core-tap",
-          "rev": "v0.5.4",
-          "commit": "95687752825c3380b11c331cd2381b534c4119d0"
+          "rev": "v0.6.0",
+          "commit": "f0d3e8a171cd754b0c2ea81cd1330be38888d210"
         }
       },
       {
@@ -78,8 +78,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/github-core-tap",
-          "rev": "v0.14.3",
-          "commit": "e815fc790586cde118c868ea65a4a634c892d022"
+          "rev": "v0.15.2",
+          "commit": "ab15d8dd4b6d22c140747c21b78cb2af0ba1cd71"
         }
       },
       {
@@ -88,8 +88,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/zizmor-tap",
-          "rev": "v0.2.2",
-          "commit": "f8043bc8ecaaa1ed14526c2ae50e0d61cb736022"
+          "rev": "v0.3.0",
+          "commit": "27d7ab9c4d4626c6cab9395212ad97a7d0393616"
         }
       },
       {
@@ -115,6 +115,13 @@
   "population": {
     "on_failure": "abort",
     "steps": [
+      {
+        "type": "seed-plugin",
+        "plugin": "github_core",
+        "bundle": "run_configuration",
+        "enabled": true,
+        "note": "TAP 0.6 seed rule (req-tap-cares-runconfig-seed-guard-3): this profile seeds github_core's workflow page and git_serious's schedule, which targets github_core's not_configurable run configuration, and it fires the github_core collector; boot pulls no configuration in on its own. Seeds github_core's run configurations only; nothing reaches the network. First, so the configuration exists before anything names it (req-tap-cares-runconfig-seed-guard-6)."
+      },
       {
         "type": "seed-plugin",
         "plugin": "administrivia",

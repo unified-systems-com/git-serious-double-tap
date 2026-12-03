@@ -1,6 +1,6 @@
 manifest_version = "0"
 plugin_version = "0.1.4" # x-release-please-version
-requires_tap = ">=0.4.9"  # GRIFT format "1" headers (spine_version, type_versions) are refused by the 0.3.1 schema; 0.4.9 is the floor for the fleet wave
+requires_tap = ">=0.6.4"  # the releases this instance composes (git_serious 0.2.0, github_core 0.15.2, administrivia 0.4.0, compliance_core 0.9.1, zizmor 0.3.0) all require tap 0.6.4, the run report (tap#1447), and the demo strip reads collection jobs in its run vocabulary (status + conclusion); 0.6.0 also refuses GRIFT headers below the record floors (spine 2, batch 2) and a profile that seeds a schedule without the run configuration it targets (req-tap-cares-runconfig-seed-guard-3). This plugin ships no migrations and no collectors.
 slug = "git_serious_double_tap"
 name = "git-serious double-tap"
 description = "The unified-systems-com instance configuration for git-serious: the pages and panels specific to observing the organization that builds TAP. A double-tap plugin — one that introspects the TAP system itself."
@@ -9,8 +9,8 @@ description = "The unified-systems-com instance configuration for git-serious: t
 # edges. That is an INSTALL + SEED-ORDER dependency (pyproject `dependencies`; boot-profile
 # population order), not an import-time edge. See pyproject.toml.
 depends_on = [
-    { slug = "git_serious", note = "The tap page mounts git_serious's panels by id (git-serious-double-tap#11); the strip links to git_serious's pages." },
-    { slug = "zizmor", note = "This instance seeds zizmor's pages and fires its collector after github_core, so the slug must resolve at boot — the record's cold-resolve gate checks exactly that. Offline and credential-free; its two non-validated crypto providers are waived in both records that install it." },
+    { slug = "git_serious", min_version = "0.2.0", note = "The tap page mounts git_serious's panels by id (git-serious-double-tap#11); the strip links to git_serious's pages. 0.2.0 is git_serious's first release on tap 0.6.4." },
+    { slug = "zizmor", min_version = "0.3.0", note = "This instance seeds zizmor's pages and fires its collector after github_core, so the slug must resolve at boot — the record's cold-resolve gate checks exactly that. Offline and credential-free; its two non-validated crypto providers are waived in both records that install it. 0.3.0 is zizmor's first release on tap 0.6.4." },
 ]
 
 # Pure configuration — no crypto, no native deps (spec-fips.md, req-tap-plugin-manifest-v0-fips).
@@ -29,9 +29,9 @@ tap_repository = "grift/tap-repository.grift.json"
 [[boot.records]]
 name = "git_serious_double_tap"
 description = "unified-systems-com instance of git-serious: the product's closure + the double-tap plugin, seeded in order, collector fired against the org, landing page pinned to /double-tap (web.landing_entity_id + web.landing_slug)."
-sha256 = "67cf82d3ccd403eae7538a3bb56f453e032fd2ea2b4efd4c025ecea37931d8bf"
+sha256 = "c9426930b05ac47406935557d63c8ee6fb251a9bdacbc4119644db40bc2ff735"
 
 [[boot.records]]
 name = "ci"
 description = "RESERVED NAME (req-boot-bootstrap-ci-record): the stack this plugin's own tests run in — depends_on closure + self, offline, credential-free. The consumer flips self to editable."
-sha256 = "a01f2371077e6d87b8713c053bc6aa9e131c9a05d4d850ea2c900fb002ea1e1f"
+sha256 = "836dd402e46d0242b22b232b38e3badadcc2c8f0e6413ff7d263aa3fae50f1c4"

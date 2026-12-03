@@ -319,7 +319,7 @@ record already orders. Data contract: github_core ≥ the release that ships `pu
 | req-git-serious-double-tap-page-strip-2 | Criticality Orders | Implemented | critical > high > medium > low > unclassified, then recency, then name; unset, out-of-range and unobservable all read unclassified with distinct notes. | `test_criticality_orders_then_recency_then_name` |
 | req-git-serious-double-tap-page-strip-3 | Current Head, Reruns Collapsed | Implemented | Distinct (app, name) keeps the highest `check_run_id`; passed is a count, failed then pending are names, other keeps its word. | `test_rerun_replaces_the_run_it_reran`, `test_row_buckets_passed_failed_pending_other`, `test_unknown_words_are_kept_not_dropped` |
 | req-git-serious-double-tap-page-strip-4 | Three Observability States | Implemented | unobservable / none / observed render distinct text and none reads green; a merge-only repository shows the latest merge number. | `test_check_observability_three_states_never_read_green`, `test_merged_only_repository_shows_latest_merge_and_no_rows` |
-| req-git-serious-double-tap-page-strip-5 | Freshness Said | Implemented | never / fresh / stale / failed from the github_core collection jobs only; never-succeeded outranks failed. | `test_collection_line_four_states`, `test_collection_line_ignores_other_collectors` |
+| req-git-serious-double-tap-page-strip-5 | Freshness Said | Implemented | never / fresh / stale / failed from the github_core collection jobs only; never-succeeded outranks failed. From v0.2.0 (tap 0.6.4 run report, `req-tap-cares-run-conclusion`) a success is a job whose `status` and `conclusion` are both `complete`; the last attempt failed when its `conclusion` is `failed`; a `partial` last attempt is neither, so the line goes by the age of the last success. | `test_collection_line_four_states`, `test_collection_line_ignores_other_collectors` |
 | req-git-serious-double-tap-page-strip-7 | One Nudge Per Card | Implemented | Every card carries exactly one state, verb and headline by the precedence failed > unobservable > pending > green > quiet; the board's summary line counts cards by state in that order with zeros omitted. | `test_card_state_and_nudge_precedence`, `test_board_summary_counts_in_board_order_without_zeros` |
 | req-git-serious-double-tap-page-strip-8 | The Board | Implemented | Platform row; the declared products across their row; the plugins board ordered state-then-criticality; a support row; the note-to-self naming Issue# 21. | `test_board_places_platform_products_plugins_and_support` |
 | req-git-serious-double-tap-page-strip-9 | Three Windows | Implemented | `?window=24h` (default) and `7d` apply the movement rule over their span; `all` yields a card per repository with an open PR and none for merged-only; the selector marks the active window and keeps other query parameters; an unknown value renders the default with a note. | `test_last_week_window_widens_the_same_rule`, `test_all_window_is_every_open_pull_request_and_nothing_closed`, `test_resolve_window_default_selection_and_fallback` |
@@ -389,6 +389,35 @@ a thing to duplicate. No github_core Python is imported — `depends_on` stays e
 | req-git-serious-double-tap-page-nightlies-3 | Not Observed Never Green | Implemented | A declared schedule with no run, or a run older than the window, reads not observed; the old run's verdict is said in the detail and its link kept; the window is configurable. | `test_declared_schedule_with_no_run_is_not_observed_never_green`, `test_a_run_older_than_the_window_is_not_observed_and_says_what_was_last_seen`, `test_window_is_configurable` |
 | req-git-serious-double-tap-page-nightlies-4 | Worst First | Implemented | Card state is the worst row; cards order worst-first then name; rows the same; the summary counts workflows by state in that order, zeros omitted; card links go to the repository view (tap's override kept), rows to the latest run. | `test_card_state_is_the_worst_row_and_cards_order_worst_first_then_name`, `test_card_links_to_the_repository_page_with_the_tap_override` |
 | req-git-serious-double-tap-page-nightlies-5 | Live | Implemented | Seen on a spawned stack from this branch's boot pointer after one real collection (2026-09-14, 215 runs / 70 scheduled): 17 cards, 6 not-observed rows, the collection line present, zero console errors. The not-observed rows were tap's six nightlies — the collector's `initial_run_limit` (10 per repository) did not reach them on a fresh instance, the caveat named above, observed. No red row that night: the grid's one failed scheduled run had been superseded by a success on the same workflow, which is the correct reading. | Positive control held: a nightly with no run in the window shows `?`, never `✓`. The first render was blank — the included card template lacked its own `{% load tap_time %}` — a class the fold tests cannot see; the template now loads it. Red-row rendering is pinned by the fold tests and the CSS; its first live sighting is the next failed nightly. |
+
+### Core Floor And Composition
+----
+*Not a requirement — what the tap 0.6.4 cut-over (v0.2.0) changed, so a reader of an older record
+knows why it no longer boots.*
+
+From v0.2.0 this plugin requires **tap 0.6.4** (`requires_tap = ">=0.6.4"`). It ships no models,
+migrations or collectors, so the 0.6.0 migration reset changes none of its code. What moved:
+
+- **The demo strip's freshness line** reads collection jobs in the run vocabulary of the 0.6.4 run
+  report: `status` (`running`, `complete`, `failed`, `abandoned`) beside `conclusion` (`complete`,
+  `partial`, `failed`), replacing `SUCCESSFUL` / `FAILED` (req-git-serious-double-tap-page-strip-5).
+- **Dependencies.** git_serious 0.2.0, github_core 0.15.2, administrivia 0.4.0, compliance_core 0.9.1
+  and zizmor 0.3.0 require tap 0.6.4; identity_core 0.2.0, git_core 0.2.0, computing_core 0.13.0 and
+  sigstore_core 0.6.0 require 0.6.0. `tap-plugin.toml` states git_serious 0.2.0 and zizmor 0.3.0 as
+  `min_version`, `pyproject.toml` floors `git-serious-tap` at 0.2.0, and the `ci` record pins every
+  one of those releases by tag and commit. The instance record pins the same releases, except
+  git_serious and this plugin, which it still tracks at `main` (DEV-PHASE, unchanged).
+- **GRIFT headers.** tap 0.6.0 refuses a bundle header below the record floors, so every bundle
+  states `spine_version` 2 and `batch` 2.
+- **Boot records.** A profile that seeds a schedule must seed the run configuration it targets; boot
+  does not pull it in (`req-tap-cares-runconfig-seed-guard-3`). Both records seed git_serious, whose
+  github_core schedule targets github_core's one `not_configurable` configuration
+  (`01a225ae-fd4f-7843-9d0e-a9bbc362c844`), so both seed github_core's `run_configuration` bundle as
+  their first step. The instance record's `fire-collector` step for `github_core:github_core` needs no
+  `configuration`, because that collector has exactly one; zizmor's own seed carries its configuration.
+
+Up to v0.1.4 this plugin required tap 0.4.9. Those releases do not boot on tap 0.6: their GRIFT
+headers are below the floors and their records pin pre-0.6 releases.
 
 ### Design Fundamentals
 ----
