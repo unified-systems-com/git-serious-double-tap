@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.3.0](https://github.com/unified-systems-com/git-serious-double-tap/compare/v0.2.0...v0.3.0) (2026-12-03)
+
+
+### ⚠ BREAKING CHANGES
+
+* **boot:** requires tap 0.6.4, github_core 0.15.3 and git_serious 0.3.0. Remove owner, repos and initial_run_limit from the github_core:collector envelope; it holds only the credential, app_slug and api_base_url. A grid that ran github_core 0.15.2 or earlier must be reloaded on a fresh volume (tap#1502).
+
+### Features
+
+* **boot:** repin to configurable github_core 0.15.3, git_serious 0.3.0, zizmor 0.4.0 ([11118a2](https://github.com/unified-systems-com/git-serious-double-tap/commit/11118a23efb5ea8258aaac0a7a6bcdedff7b316b))
+
 ## [0.2.0](https://github.com/unified-systems-com/git-serious-double-tap/compare/v0.1.4...v0.2.0) (2026-12-03)
 
 

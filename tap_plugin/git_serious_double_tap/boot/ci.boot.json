@@ -99,7 +99,7 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/git-serious-double-tap",
-          "rev": "v0.2.0"
+          "rev": "v0.3.0"
         }
       }
     ]
