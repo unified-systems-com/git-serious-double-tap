@@ -1,5 +1,5 @@
 manifest_version = "0"
-plugin_version = "0.1.4" # x-release-please-version
+plugin_version = "0.2.0" # x-release-please-version
 requires_tap = ">=0.6.4"  # the releases this instance composes (git_serious 0.2.0, github_core 0.15.2, administrivia 0.4.0, compliance_core 0.9.1, zizmor 0.3.0) all require tap 0.6.4, the run report (tap#1447), and the demo strip reads collection jobs in its run vocabulary (status + conclusion); 0.6.0 also refuses GRIFT headers below the record floors (spine 2, batch 2) and a profile that seeds a schedule without the run configuration it targets (req-tap-cares-runconfig-seed-guard-3). This plugin ships no migrations and no collectors.
 slug = "git_serious_double_tap"
 name = "git-serious double-tap"
@@ -34,4 +34,4 @@ sha256 = "c9426930b05ac47406935557d63c8ee6fb251a9bdacbc4119644db40bc2ff735"
 [[boot.records]]
 name = "ci"
 description = "RESERVED NAME (req-boot-bootstrap-ci-record): the stack this plugin's own tests run in — depends_on closure + self, offline, credential-free. The consumer flips self to editable."
-sha256 = "836dd402e46d0242b22b232b38e3badadcc2c8f0e6413ff7d263aa3fae50f1c4"
+sha256 = "5ef891844fb74a6aa2c2602252d79d2c5c459272373c134c1cf2fb44034d0a3c"

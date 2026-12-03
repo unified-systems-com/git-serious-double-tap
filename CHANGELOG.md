@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.0](https://github.com/unified-systems-com/git-serious-double-tap/compare/v0.1.4...v0.2.0) (2026-12-03)
+
+
+### ⚠ BREAKING CHANGES
+
+* **tap:** requires tap 0.6.4 and git_serious 0.2.0. Both boot records now seed github_core's run_configuration bundle before git_serious, and releases up to v0.1.4 do not boot on tap 0.6.
+
+### Features
+
+* read collection jobs through the run report (tap[#1447](https://github.com/unified-systems-com/git-serious-double-tap/issues/1447)) ([200f379](https://github.com/unified-systems-com/git-serious-double-tap/commit/200f3794024d0125d56e3865f3e6dfdbb05929e8))
+* **tap:** cut over to tap v0.6.4 ([cf4412b](https://github.com/unified-systems-com/git-serious-double-tap/commit/cf4412b8e65a4efc3133cc316cbf29acb87362f4))
+
 ## [0.1.4](https://github.com/unified-systems-com/git-serious-double-tap/compare/v0.1.3...v0.1.4) (2026-11-25)
 
 
