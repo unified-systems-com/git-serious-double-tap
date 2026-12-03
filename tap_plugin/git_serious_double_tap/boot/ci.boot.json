@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "git_serious_double_tap CI record (req-boot-bootstrap-ci-record, tap#365) — the stack this plugin's own tests run in, and the one claim per-plugin CI is allowed to make: that git_serious_double_tap is correct against the dependencies it DECLARES and nothing else. Install set is exactly the depends_on closure (identity_core, git_core, compliance_core, administrivia, github_core, git_serious) plus git_serious_double_tap itself; the consumer flips the self entry to editable so the CHECKOUT under test runs, not the pinned revision. Population seeds github_core's run configurations (tap 0.6: git_serious's schedule targets github_core's configuration), then git_serious, then git_serious_double_tap (seed-only, offline). DELIBERATELY EXCLUDED: every other plugin, all credentials, all required_secrets, and any population step that reaches the network — so a fork can run this lane and a nightly cannot flake on a third party (req-boot-bootstrap-ci-record-5). Reproduce CI exactly: spawn --from 'git+https://github.com/unified-systems-com/git-serious-double-tap@03f871a3c5a84310f7a2cb461a90dc8017cb2d05#ci' --dev-plugins git_serious_double_tap",
+  "description": "git_serious_double_tap CI record (req-boot-bootstrap-ci-record, tap#365) — the stack this plugin's own tests run in, and the one claim per-plugin CI is allowed to make: that git_serious_double_tap is correct against the dependencies it DECLARES and nothing else. Install set is exactly the depends_on closure (identity_core, git_core, compliance_core, administrivia, github_core, git_serious) plus git_serious_double_tap itself; the consumer flips the self entry to editable so the CHECKOUT under test runs, not the pinned revision. Population seeds every git_serious bundle but `schedule`, then git_serious_double_tap (seed-only, offline): from github_core 0.15.3 the collector is configurable and git_serious's schedule targets the product record's credentialed configuration, which a record with no secret cannot declare, so this record seeds neither. DELIBERATELY EXCLUDED: every other plugin, all credentials, all required_secrets, and any population step that reaches the network — so a fork can run this lane and a nightly cannot flake on a third party (req-boot-bootstrap-ci-record-5). Reproduce CI exactly: spawn --from 'git+https://github.com/unified-systems-com/git-serious-double-tap@03f871a3c5a84310f7a2cb461a90dc8017cb2d05#ci' --dev-plugins git_serious_double_tap",
   "install": {
     "plugins": [
       {
@@ -69,8 +69,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/github-core-tap",
-          "rev": "v0.15.2",
-          "commit": "ab15d8dd4b6d22c140747c21b78cb2af0ba1cd71"
+          "rev": "v0.15.3",
+          "commit": "626d306e72bcea5147bd2ba4672230f7a28de684"
         }
       },
       {
@@ -79,8 +79,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/zizmor-tap",
-          "rev": "v0.3.0",
-          "commit": "27d7ab9c4d4626c6cab9395212ad97a7d0393616"
+          "rev": "v0.4.0",
+          "commit": "cb4b49c16519e2e7e12b082aa5c157187e45c0bf"
         }
       },
       {
@@ -89,8 +89,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/git-serious-tap",
-          "rev": "v0.2.0",
-          "commit": "d8ea7f340ba5f24c3f8aa3f232a7f16a524a2f41"
+          "rev": "v0.3.0",
+          "commit": "06109455fa7ed9828765e2d060cdd335431fef7b"
         }
       },
       {
@@ -109,16 +109,45 @@
     "steps": [
       {
         "type": "seed-plugin",
-        "plugin": "github_core",
-        "bundle": "run_configuration",
+        "plugin": "git_serious",
+        "bundle": "landing",
         "enabled": true,
-        "note": "TAP 0.6 seed rule (req-tap-cares-runconfig-seed-guard-3): git_serious's seed carries its github_core schedule, which targets github_core's not_configurable run configuration, and boot pulls no configuration in on its own. Seeds github_core's run configurations only; nothing reaches the network. First, so the configuration exists before anything names it (req-tap-cares-runconfig-seed-guard-6)."
+        "note": "git_serious's GRIFT, which this plugin's pages reference or link to; one bundle per step. Every bundle but `schedule`: from git_serious 0.3.0 its SCHEDULED_TARGET is the GitHub configuration a credentialed product record declares, which needs the github_core:collector envelope this credential-free record never declares (req-tap-cares-runconfig-seed-guard-3)."
       },
       {
         "type": "seed-plugin",
         "plugin": "git_serious",
+        "bundle": "org",
         "enabled": true,
-        "note": "git_serious's GRIFT, which this plugin's pages reference or link to."
+        "note": "git_serious's GRIFT (see the landing step)."
+      },
+      {
+        "type": "seed-plugin",
+        "plugin": "git_serious",
+        "bundle": "gate",
+        "enabled": true,
+        "note": "git_serious's GRIFT (see the landing step)."
+      },
+      {
+        "type": "seed-plugin",
+        "plugin": "git_serious",
+        "bundle": "repository",
+        "enabled": true,
+        "note": "git_serious's GRIFT (see the landing step)."
+      },
+      {
+        "type": "seed-plugin",
+        "plugin": "git_serious",
+        "bundle": "secrets",
+        "enabled": true,
+        "note": "git_serious's GRIFT (see the landing step)."
+      },
+      {
+        "type": "seed-plugin",
+        "plugin": "git_serious",
+        "bundle": "queries",
+        "enabled": true,
+        "note": "git_serious's GRIFT (see the landing step)."
       },
       {
         "type": "seed-plugin",

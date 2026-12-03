@@ -410,14 +410,49 @@ migrations or collectors, so the 0.6.0 migration reset changes none of its code.
 - **GRIFT headers.** tap 0.6.0 refuses a bundle header below the record floors, so every bundle
   states `spine_version` 2 and `batch` 2.
 - **Boot records.** A profile that seeds a schedule must seed the run configuration it targets; boot
-  does not pull it in (`req-tap-cares-runconfig-seed-guard-3`). Both records seed git_serious, whose
-  github_core schedule targets github_core's one `not_configurable` configuration
-  (`01a225ae-fd4f-7843-9d0e-a9bbc362c844`), so both seed github_core's `run_configuration` bundle as
-  their first step. The instance record's `fire-collector` step for `github_core:github_core` needs no
-  `configuration`, because that collector has exactly one; zizmor's own seed carries its configuration.
+  does not pull it in (`req-tap-cares-runconfig-seed-guard-3`). At v0.2.0 git_serious's schedule
+  targeted github_core's `not_configurable` configuration, so both records seeded github_core's
+  `run_configuration` bundle first. v0.3.0 replaced that; see the next section.
 
 Up to v0.1.4 this plugin required tap 0.4.9. Those releases do not boot on tap 0.6: their GRIFT
 headers are below the floors and their records pin pre-0.6 releases.
+
+### Configurable GitHub Collection
+----
+*Not a requirement — what the move to configurable github_core (v0.3.0) changed, so a reader of an
+older record or envelope knows why it no longer boots.*
+
+github_core **0.15.3** made its GitHub collector (`github_core:github_core`) configurable: `owner`,
+`repos` and `initial_run_limit` moved out of the `github_core:collector` envelope into a run
+configuration, and an envelope that still carries them is refused by name. Its `run_configuration`
+bundle now seeds no configuration and instead deletes the old `not_configurable` one. git_serious
+**0.3.0** follows it: its `schedule` bundle targets the GitHub configuration
+`01a23a4b-1857-7880-a905-bcd1e13a0980`, which git_serious's own product record declares. zizmor
+**0.4.0** only repins its ci record; zizmor's own configuration and schedule are unchanged. Both
+records here pin those three releases by tag and commit; every other pin is unchanged.
+
+- **The instance record** seeds every git_serious bundle, the schedule with it, so it declares that
+  configuration in its `configurations` section under exactly that entity_id
+  (`req-tap-cares-runconfig-seed-guard-1`, `-3`): collector `github_core:github_core`, secret
+  `github_core:collector`, scope `repositories` over `unified-systems-com/grid-fixtures-tap`,
+  `unified-systems-com/gryphon-playground-tap` and `unified-systems-com/identity-core-tap`,
+  `initial_run_limit` 10 — exactly what the repos-only envelope collected before (owner ruling
+  Q49/Q52/Q53, 2026-12-02; 10 is github_core's old default). It mints no GitHub configuration of
+  its own: double-tap seeds no schedule that needs one, and its `fire-collector` step for
+  `github_core:github_core` runs the same configuration (`configuration` on the step). Its
+  github_core `run_configuration` step stays first, so the old seed is deleted where it exists; on a
+  fresh volume that is a no-op, and on a grid that ran github_core 0.15.x boot cannot delete yet
+  (tap#1502), so that grid is reloaded on a fresh volume. `required_secrets` describes the
+  credential-only envelope. git_serious is pinned at v0.3.0 (it tracked `main` before); this plugin
+  still tracks its own `main` (DEV-PHASE).
+- **The `ci` record** holds no credential, so it declares no configuration and seeds every
+  git_serious bundle but `schedule`, one per step; it no longer seeds github_core's
+  `run_configuration` bundle.
+- **Floors.** `tap-plugin.toml` states git_serious 0.3.0 and `pyproject.toml` floors
+  `git-serious-tap` at 0.3.0: on git_serious 0.2.0 the schedule targets the configuration
+  github_core 0.15.3 deletes. zizmor stays at `min_version` 0.3.0: nothing here needs 0.4.0's change.
+- **Operators** remove `owner`, `repos` and `initial_run_limit` from the `github_core:collector`
+  envelope; it holds only the credential (token or App id/key), `app_slug` and `api_base_url`.
 
 ### Design Fundamentals
 ----

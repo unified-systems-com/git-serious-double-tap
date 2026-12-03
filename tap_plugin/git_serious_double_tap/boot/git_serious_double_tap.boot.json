@@ -6,10 +6,32 @@
       "scope": "github_core",
       "key": "collector",
       "kind": "github",
-      "note": "The combined `github` envelope (github_core >= v0.5.0, req-github-core-app-auth): an `app` block — a READ-ONLY GitHub App installed on the observed account (`data.owner`), minted with github_core's create-github-app skill — and/or a `pat` block — a fine-grained READ-ONLY PAT whose resource owner is the observed account, minted by hand in GitHub's UI — routed per collection source, never by preference order. Legacy `github_pat` / `github_app` envelopes still fold on read. Permissions are the union of what github_core's collection manifest declares per source; its App-permission ledger (github_app_permissions.json) is the authoritative list, and packages stay unobservable under an App credential until GitHub enables that surface for Apps."
+      "note": "The combined `github` envelope (github_core >= v0.15.3, req-github-core-run-configuration): the credential and nothing else a liveness check does not need. An `app` block (a READ-ONLY GitHub App installed on the observed account, minted with github_core's create-github-app skill, with its `app_slug`) and/or a `pat` block (a fine-grained READ-ONLY PAT, minted by hand in GitHub's UI), routed per collection source, never by preference order; optionally `api_base_url` (default https://api.github.com). It no longer holds `owner`, `repos` or `initial_run_limit`: those moved to the run configuration this record seeds (`configurations`), and github_core refuses an envelope that still carries them, by name. Legacy `github_pat` / `github_app` envelopes still fold on read. Permissions are the union of what github_core's collection manifest declares per source; its App-permission ledger (github_app_permissions.json) is the authoritative list, and packages stay unobservable under an App credential until GitHub enables that surface for Apps."
     }
   ],
-  "description": "git-serious double-tap — the unified-systems-com INSTANCE composition: git-serious (the product, plan/product-map.md) plus the double-tap plugin that holds only what is specific to observing the organization that builds TAP. Installs the product's closure exactly as git-serious's own record does (git_core first, then identity_core, github_core, administrivia at the same pins; git_serious from its repo), then the instance plugin; seeds github_core's run configurations first (tap 0.6: the collector runs, and git-serious's schedule fires, through github_core's seeded configuration), then the product's pages, then the instance's; fires the github_core collector against unified-systems-com. The landing page is decided HERE, by the operator, per req-web-page-landing: web pins the /double-tap page by entity id with its slug as a verified assertion — git-serious alone lands on /git-serious, this composition lands on /double-tap. DEV-PHASE record: git_serious and git_serious_double_tap pin branches until each has a tagged release (req-boot-bootstrap-stage0-3); the first tagged release replaces them and drops the marker.",
+  "configurations": [
+    {
+      "entity_id": "01a23a4b-1857-7880-a905-bcd1e13a0980",
+      "collector": "github_core:github_core",
+      "name": "git-serious GitHub collection",
+      "description": "What this instance collects from GitHub: the three repositories the shared github_core:collector envelope named before github_core 0.15.3 moved the scope out of the envelope, with github_core's old default initial_run_limit (10). Both the boot fire and git-serious's ten-minute schedule (git_serious grift/schedule.grift.json) run this configuration.",
+      "secret": "github_core:collector",
+      "enabled": true,
+      "settings": {
+        "scope": {
+          "by": "repositories",
+          "repos": [
+            "unified-systems-com/grid-fixtures-tap",
+            "unified-systems-com/gryphon-playground-tap",
+            "unified-systems-com/identity-core-tap"
+          ]
+        },
+        "initial_run_limit": 10
+      },
+      "note": "Owner ruling (Q49/Q52/Q53, 2026-12-02): keep exactly the behaviour the repos-only envelope had. The entity_id is NOT this record's to choose: git_serious >= 0.3.0's schedule bundle targets it (SCHEDULED_TARGET), and this record seeds that bundle, so it declares the same configuration git_serious's own product record does, under the same id (req-tap-cares-runconfig-seed-guard-1, -3). Never change it."
+    }
+  ],
+  "description": "git-serious double-tap — the unified-systems-com INSTANCE composition: git-serious (the product, plan/product-map.md) plus the double-tap plugin that holds only what is specific to observing the organization that builds TAP. Installs the product's closure exactly as git-serious's own record does (git_core first, then identity_core, github_core, administrivia at the same pins; git_serious from its repo), then the instance plugin; declares the GitHub collector's run configuration (`configurations`, github_core >= 0.15.3: the collector is configurable, so the configuration is the profile's, not a plugin seed) under the entity_id git_serious's schedule targets, then seeds the product's pages, then the instance's; fires the github_core collector against unified-systems-com. The landing page is decided HERE, by the operator, per req-web-page-landing: web pins the /double-tap page by entity id with its slug as a verified assertion — git-serious alone lands on /git-serious, this composition lands on /double-tap. DEV-PHASE record: git_serious_double_tap tracks its own branch (req-boot-bootstrap-stage0-3); git_serious is pinned at its v0.3.0 release, the one whose schedule targets this record's GitHub configuration.",
   "install": {
     "plugins": [
       {
@@ -78,8 +100,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/github-core-tap",
-          "rev": "v0.15.2",
-          "commit": "ab15d8dd4b6d22c140747c21b78cb2af0ba1cd71"
+          "rev": "v0.15.3",
+          "commit": "626d306e72bcea5147bd2ba4672230f7a28de684"
         }
       },
       {
@@ -88,8 +110,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/zizmor-tap",
-          "rev": "v0.3.0",
-          "commit": "27d7ab9c4d4626c6cab9395212ad97a7d0393616"
+          "rev": "v0.4.0",
+          "commit": "cb4b49c16519e2e7e12b082aa5c157187e45c0bf"
         }
       },
       {
@@ -98,7 +120,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/git-serious-tap",
-          "rev": "main"
+          "rev": "v0.3.0",
+          "commit": "06109455fa7ed9828765e2d060cdd335431fef7b"
         }
       },
       {
@@ -120,7 +143,7 @@
         "plugin": "github_core",
         "bundle": "run_configuration",
         "enabled": true,
-        "note": "TAP 0.6 seed rule (req-tap-cares-runconfig-seed-guard-3): this profile seeds github_core's workflow page and git_serious's schedule, which targets github_core's not_configurable run configuration, and it fires the github_core collector; boot pulls no configuration in on its own. Seeds github_core's run configurations only; nothing reaches the network. First, so the configuration exists before anything names it (req-tap-cares-runconfig-seed-guard-6)."
+        "note": "github_core >= 0.15.3's run_configuration bundle seeds no configuration: it DELETES the not_configurable configurations 0.15 seeded (req-tap-cares-runconfig-mode-switch-1), and this record's own `configurations` entry replaces them. A no-op on a fresh volume. On a grid that ran github_core 0.15.x boot cannot delete yet (tap#1502: the bootloader lacks grid.delete), so that grid is reloaded on a fresh volume."
       },
       {
         "type": "seed-plugin",
@@ -139,7 +162,7 @@
         "type": "seed-plugin",
         "plugin": "git_serious",
         "enabled": true,
-        "note": "git-serious landing page: the account's CI/CD system as a graph."
+        "note": "git-serious's pages and its ten-minute schedule (every bundle): the schedule targets this record's GitHub configuration, which is why the record declares it."
       },
       {
         "type": "seed-plugin",
@@ -160,8 +183,9 @@
         "secrets": [
           "github_core:collector"
         ],
+        "configuration": "01a23a4b-1857-7880-a905-bcd1e13a0980",
         "timeout_seconds": 600,
-        "note": "Pulls the configured scope onto the grid: the account's repositories, workflows, runs, jobs, runners, apps. Fires against whatever github_pat envelope is placed — until the account-scoped PAT lands this is the shared repos-only credential, which makes the first boot an end-to-end smoke test of the collector path rather than the org picture."
+        "note": "Pulls the configured scope onto the grid through this record's GitHub configuration (01a23a4b-1857-7880-a905-bcd1e13a0980): the three repositories' workflows, runs, jobs, runners, apps. The envelope it names now holds only the credential."
       },
       {
         "type": "fire-collector",
