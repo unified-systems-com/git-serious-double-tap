@@ -43,7 +43,29 @@ def test_record_ships_and_matches_declared_digest():
     )
 
 
-def test_record_cold_resolves_schema_coherence_and_collector_keys():
+def test_record_cold_resolves_schema_coherence_and_collector_keys(monkeypatch):
+    """Schema-validate, parse, and cold-resolve the shipped record.
+
+    ``check_profile`` also checks the record's ``configurations`` entry offline
+    (req-tap-cares-runconfig-boot-1): settings against the collector's CONFIG_SCHEMA, the
+    secret's scope and declared kind, and that the envelope is loaded. This suite runs
+    credential-free, so the one envelope the entry names is stood in by its declared kind and
+    nothing else (no value): every other part of the check runs for real.
+    """
+    from types import SimpleNamespace
+
+    import tap_cares.secrets
+
+    declared = {f"{s['scope']}:{s['key']}": s["kind"] for s in json.loads(_RECORD.read_text())["required_secrets"]}
+    real_resolve = tap_cares.secrets.resolve_secret
+
+    def _loaded(ref, *args, **kwargs):
+        name = f"{ref.scope}:{ref.key}"
+        if name in declared:
+            return SimpleNamespace(kind=declared[name])
+        return real_resolve(ref, *args, **kwargs)
+
+    monkeypatch.setattr(tap_cares.secrets, "resolve_secret", _loaded)
     data = load_json_file(_RECORD, schema=_SCHEMA_PATH)
     profile = _parse(_NAME, data)
     check_profile(profile)  # raises BootError on any unresolvable step

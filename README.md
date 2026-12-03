@@ -26,12 +26,18 @@ must be installed and seeded before this plugin (boot-profile order).
 
 ## Requires
 
-tap **0.6.4** or later, with git_serious 0.2.0 (and, in the instance record, github_core 0.15.2,
-administrivia 0.4.0, compliance_core 0.9.1 and zizmor 0.3.0). From v0.2.0 both boot records seed
-github_core's run configuration first, because git_serious's schedule targets it, and the demo
-strip reads collection jobs by `status` and `conclusion` (the 0.6.4 run report). Releases up to
-v0.1.4 require tap 0.4.9 and do not boot on tap 0.6. `specs/spec-git-serious-double-tap-v0.md`
-§ Core Floor And Composition has the detail.
+tap **0.6.4** or later, with git_serious 0.3.0 (and, in the boot records, github_core 0.15.3,
+administrivia 0.4.0, compliance_core 0.9.1 and zizmor 0.4.0). From v0.3.0 github_core's collector
+is configurable: the `github_core:collector` envelope holds only the credential (token or App
+id/key), `app_slug` and `api_base_url`, and an envelope still carrying `owner`, `repos` or
+`initial_run_limit` is refused. Those moved to the GitHub run configuration the instance record
+declares (`01a23a4b-1857-7880-a905-bcd1e13a0980`, the id git_serious's schedule targets: the
+three repositories the envelope used to name, `initial_run_limit` 10). The credential-free `ci`
+record declares no configuration and seeds every git_serious bundle but `schedule`. A grid that ran
+github_core 0.15.2 or earlier is reloaded on a fresh volume (tap#1502). From v0.2.0 the demo strip
+reads collection jobs by `status` and `conclusion` (the 0.6.4 run report). Releases up to v0.1.4
+require tap 0.4.9 and do not boot on tap 0.6. `specs/spec-git-serious-double-tap-v0.md`
+§ Core Floor And Composition and § Configurable GitHub Collection have the detail.
 
 ## Read first
 
@@ -43,7 +49,8 @@ v0.1.4 require tap 0.4.9 and do not boot on tap 0.6. `specs/spec-git-serious-dou
 
 `tap_plugin/git_serious_double_tap/boot/git_serious_double_tap.boot.json` is the reproducible
 instance profile: git-serious's closure at the same pins, then this plugin; seeds in that order;
-fires the github_core collector against unified-systems-com; and **decides the landing page** —
+declares the GitHub run configuration git_serious's schedule targets and fires the github_core
+collector through it (three unified-systems-com repositories); and **decides the landing page** —
 `web.landing_entity_id` + `web.landing_slug` pin `/double-tap` by entity id (core
 `req-web-page-landing`). Boot it from a core checkout with
 `scripts/spawn-session.sh <label> --from <pointer>` (see `spec-tap-boot-bootstrap.md`). It needs a
