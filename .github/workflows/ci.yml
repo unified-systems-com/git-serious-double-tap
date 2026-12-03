@@ -25,8 +25,10 @@ jobs:
     permissions:
       contents: read
       security-events: write
-    # Pinned to tap v0.4.9 (86f9d918), the manifest floor: its GRIFT schema reads format "1"
-    # headers. Renovate does not track this pin; move it with the floor.
-    uses: unified-systems-com/tap/.github/workflows/plugin-ci.yml@86f9d918ad5ac2cce52225d3c5a4dd0596aab68e
+    # Pinned to unified-systems-com/tap v0.6.4 (85577c0c), the manifest floor: plugin-ci's harness
+    # is core at the floor tag, and the GRIFT and boot records here are written against 0.6.4
+    # (spine 2 / batch 2 headers; records that seed github_core's run configuration first).
+    # Renovate does not track this pin: move it with the floor.
+    uses: unified-systems-com/tap/.github/workflows/plugin-ci.yml@85577c0c3b2414da843ea72e54834b2ba097ef45
     with:
       plugin_slug: git_serious_double_tap

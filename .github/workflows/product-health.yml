@@ -20,6 +20,7 @@ permissions:
   contents: read
 jobs:
   product-health:
-    uses: unified-systems-com/tap/.github/workflows/product-health.yml@c3b64dffca512afa852f588560f774e2b357b655
+    # Pinned to tap v0.6.4 (85577c0c), with the manifest floor; move it with the floor.
+    uses: unified-systems-com/tap/.github/workflows/product-health.yml@85577c0c3b2414da843ea72e54834b2ba097ef45
     with:
       product_slug: git_serious_double_tap

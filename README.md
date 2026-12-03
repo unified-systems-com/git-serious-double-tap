@@ -24,6 +24,15 @@ No models, edges, collectors or panel types. Manifest + GRIFT only. One install 
 `git-serious-tap`, because the GRIFT edges target entity ids git_serious seeds — so git_serious
 must be installed and seeded before this plugin (boot-profile order).
 
+## Requires
+
+tap **0.6.4** or later, with git_serious 0.2.0 (and, in the instance record, github_core 0.15.2,
+administrivia 0.4.0, compliance_core 0.9.1 and zizmor 0.3.0). From v0.2.0 both boot records seed
+github_core's run configuration first, because git_serious's schedule targets it, and the demo
+strip reads collection jobs by `status` and `conclusion` (the 0.6.4 run report). Releases up to
+v0.1.4 require tap 0.4.9 and do not boot on tap 0.6. `specs/spec-git-serious-double-tap-v0.md`
+§ Core Floor And Composition has the detail.
+
 ## Read first
 
 - `specs/spec-git-serious-double-tap-v0.md` — the plugin spec; one requirement per page.

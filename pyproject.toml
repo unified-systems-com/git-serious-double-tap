@@ -20,8 +20,10 @@ dynamic = ["version"]
 # git_serious's panels by entity id (USES_PANEL edges whose targets git_serious seeds), so
 # git_serious must be INSTALLED and SEEDED first. An install dep, not a code `depends_on`:
 # nothing here imports its Python (the git_serious → github_core precedent).
+# FLOOR 0.2.0: git_serious's first release on tap 0.6.4 (this plugin's requires_tap); both boot
+# records install it, and the ci record pins exactly that release.
 dependencies = [
-    "git-serious-tap",
+    "git-serious-tap>=0.2.0",
 ]
 
 [project.entry-points."tap.plugins"]

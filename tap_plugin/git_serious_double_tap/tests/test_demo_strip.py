@@ -397,30 +397,32 @@ def test_unknown_words_are_kept_not_dropped() -> None:
 
 
 def _job(
-    status: str, finished: timedelta, name: str = "GitHub Core Collector 2026"
+    outcome: str, finished: timedelta, name: str = "GitHub Core Collector 2026"
 ) -> dict[str, Any]:
+    """A collection job as the scan returns it: ``complete``, ``partial`` or ``failed`` (req-tap-cares-run-conclusion)."""
+    status = "failed" if outcome == "failed" else "complete"
     return {
-        "entity_id": name + status + str(finished),
-        "data": {"name": name, "status": status, "finished_at": _iso(finished)},
+        "entity_id": name + outcome + str(finished),
+        "data": {"name": name, "status": status, "conclusion": outcome, "finished_at": _iso(finished)},
     }
 
 
 def test_collection_line_four_states() -> None:
     assert collection_status({"nodes": []}, now=NOW)["state"] == "never"
     assert (
-        collection_status({"nodes": [_job("FAILED", timedelta(minutes=2))]}, now=NOW)[
+        collection_status({"nodes": [_job("failed", timedelta(minutes=2))]}, now=NOW)[
             "state"
         ]
         == "never"
     )
     assert (
         collection_status(
-            {"nodes": [_job("SUCCESSFUL", timedelta(minutes=2))]}, now=NOW
+            {"nodes": [_job("complete", timedelta(minutes=2))]}, now=NOW
         )["state"]
         == "fresh"
     )
     assert (
-        collection_status({"nodes": [_job("SUCCESSFUL", timedelta(hours=2))]}, now=NOW)[
+        collection_status({"nodes": [_job("complete", timedelta(hours=2))]}, now=NOW)[
             "state"
         ]
         == "stale"
@@ -428,20 +430,24 @@ def test_collection_line_four_states() -> None:
     failed_after = collection_status(
         {
             "nodes": [
-                _job("SUCCESSFUL", timedelta(minutes=20)),
-                _job("FAILED", timedelta(minutes=1)),
+                _job("complete", timedelta(minutes=20)),
+                _job("failed", timedelta(minutes=1)),
             ]
         },
         now=NOW,
     )
     assert failed_after["state"] == "failed"
     assert "FAILED" in failed_after["text"] and failed_after["last_success"] is not None
+    partial_after = collection_status(
+        {"nodes": [_job("complete", timedelta(minutes=20)), _job("partial", timedelta(minutes=1))]}, now=NOW
+    )
+    assert partial_after["state"] == "fresh", "a partial last attempt is neither a success nor a failure"
 
 
 def test_collection_line_ignores_other_collectors() -> None:
     env = {
         "nodes": [
-            _job("SUCCESSFUL", timedelta(minutes=1), name="AWS Core Collector 2026")
+            _job("complete", timedelta(minutes=1), name="AWS Core Collector 2026")
         ]
     }
     assert collection_status(env, now=NOW)["state"] == "never"
