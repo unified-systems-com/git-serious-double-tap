@@ -50,8 +50,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/administrivia-tap",
-          "rev": "v0.4.0",
-          "commit": "8452d356284e4b9b9f47e2253a4dc1a36fad05ba"
+          "rev": "v0.4.1",
+          "commit": "1bcc0fa7bd48005afcd5ae9c694497f8e88010a8"
         }
       },
       {
