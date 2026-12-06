@@ -29,6 +29,6 @@ jobs:
     # is core at the floor tag, and the GRIFT and boot records here are written against 0.6.4
     # (spine 2 / batch 2 headers; records that seed github_core's run configuration first).
     # Renovate does not track this pin: move it with the floor.
-    uses: unified-systems-com/tap/.github/workflows/plugin-ci.yml@85577c0c3b2414da843ea72e54834b2ba097ef45
+    uses: unified-systems-com/tap/.github/workflows/plugin-ci.yml@b28417c327b6fdafa1efa7e2b79b70f510e21688
     with:
       plugin_slug: git_serious_double_tap
