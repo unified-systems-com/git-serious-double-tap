@@ -29,8 +29,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/compliance-core-tap",
-          "rev": "v0.9.1",
-          "commit": "e7b30df7fc244888d8df07201c51ba1849b30cd0"
+          "rev": "v0.9.2",
+          "commit": "0f983b32ed35a9ac92922d766816320774e17551"
         }
       },
       {
@@ -39,8 +39,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/administrivia-tap",
-          "rev": "v0.4.0",
-          "commit": "8452d356284e4b9b9f47e2253a4dc1a36fad05ba"
+          "rev": "v0.4.1",
+          "commit": "1bcc0fa7bd48005afcd5ae9c694497f8e88010a8"
         }
       },
       {
@@ -69,8 +69,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/github-core-tap",
-          "rev": "v0.15.3",
-          "commit": "626d306e72bcea5147bd2ba4672230f7a28de684"
+          "rev": "v0.15.4",
+          "commit": "b73d97599323ccc8857f2ed320dd4e6755a05e60"
         }
       },
       {
