@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.3.1](https://github.com/unified-systems-com/git-serious-double-tap/compare/v0.3.0...v0.3.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* call TAP's API at /api/tap_grid/ instead of the /api/v1/ transition ([8415441](https://github.com/unified-systems-com/git-serious-double-tap/commit/841544177ca86dcc9c05d7b356d15435cb4d0c87))
+* raise the tap floor to v0.7.1 (tap[#1760](https://github.com/unified-systems-com/git-serious-double-tap/issues/1760)) ([0bda481](https://github.com/unified-systems-com/git-serious-double-tap/commit/0bda4819e0b0272e0e79ae1a8396c5525215d9be))
+* raise the tap floor to v0.7.1 (tap[#1760](https://github.com/unified-systems-com/git-serious-double-tap/issues/1760)) ([ebb578d](https://github.com/unified-systems-com/git-serious-double-tap/commit/ebb578dded778392367536614eadf497b005ed2b))
+
 ## [0.3.0](https://github.com/unified-systems-com/git-serious-double-tap/compare/v0.2.0...v0.3.0) (2026-12-03)
 
 

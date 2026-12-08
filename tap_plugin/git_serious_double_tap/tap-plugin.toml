@@ -1,5 +1,5 @@
 manifest_version = "0"
-plugin_version = "0.3.0" # x-release-please-version
+plugin_version = "0.3.1" # x-release-please-version
 requires_tap = ">=0.7.1"  # the fleet floor (tap#1760) and the boot-record identity block (tap#1759): the releases this instance composes (git_serious 0.3.1, github_core 0.15.5, administrivia 0.4.2, compliance_core 0.9.3, zizmor 0.4.1) all require tap 0.7.1; 0.6.4 brought the run report (tap#1447), and the demo strip reads collection jobs in its run vocabulary (status + conclusion); 0.6.0 also refuses GRIFT headers below the record floors (spine 2, batch 2) and a profile that seeds a schedule without the run configuration it targets (req-tap-cares-runconfig-seed-guard-3). This plugin ships no migrations and no collectors.
 slug = "git_serious_double_tap"
 name = "git-serious double-tap"
