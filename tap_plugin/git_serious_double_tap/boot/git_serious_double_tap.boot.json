@@ -1,6 +1,11 @@
 {
   "version": 1,
   "profile_kind": "dev_local",
+  "identity": {
+    "grid_id": "environment",
+    "secret_key": "environment",
+    "note": "Development and CI: TAP_GRID_ID and SECRET_KEY come from the environment, and no initializer runs (tap#1731)."
+  },
   "required_secrets": [
     {
       "scope": "github_core",
@@ -31,7 +36,7 @@
       "note": "Owner ruling (Q49/Q52/Q53, 2026-12-02): keep exactly the behaviour the repos-only envelope had. The entity_id is NOT this record's to choose: git_serious >= 0.3.0's schedule bundle targets it (SCHEDULED_TARGET), and this record seeds that bundle, so it declares the same configuration git_serious's own product record does, under the same id (req-tap-cares-runconfig-seed-guard-1, -3). Never change it."
     }
   ],
-  "description": "git-serious double-tap — the unified-systems-com INSTANCE composition: git-serious (the product, plan/product-map.md) plus the double-tap plugin that holds only what is specific to observing the organization that builds TAP. Installs the product's closure exactly as git-serious's own record does (git_core first, then identity_core, github_core, administrivia at the same pins; git_serious from its repo), then the instance plugin; declares the GitHub collector's run configuration (`configurations`, github_core >= 0.15.3: the collector is configurable, so the configuration is the profile's, not a plugin seed) under the entity_id git_serious's schedule targets, then seeds the product's pages, then the instance's; fires the github_core collector against unified-systems-com. The landing page is decided HERE, by the operator, per req-web-page-landing: web pins the /double-tap page by entity id with its slug as a verified assertion — git-serious alone lands on /git-serious, this composition lands on /double-tap. DEV-PHASE record: git_serious_double_tap tracks its own branch (req-boot-bootstrap-stage0-3); git_serious is pinned at its v0.3.0 release, the one whose schedule targets this record's GitHub configuration.",
+  "description": "git-serious double-tap — the unified-systems-com INSTANCE composition: git-serious (the product, plan/product-map.md) plus the double-tap plugin that holds only what is specific to observing the organization that builds TAP. Installs the product's closure exactly as git-serious's own record does (git_core first, then identity_core, github_core, administrivia at the same pins; git_serious from its repo), then the instance plugin; declares the GitHub collector's run configuration (`configurations`, github_core >= 0.15.3: the collector is configurable, so the configuration is the profile's, not a plugin seed) under the entity_id git_serious's schedule targets, then seeds the product's pages, then the instance's; fires the github_core collector against unified-systems-com. The landing page is decided HERE, by the operator, per req-web-page-landing: web pins the /double-tap page by entity id with its slug as a verified assertion — git-serious alone lands on /git-serious, this composition lands on /double-tap. DEV-PHASE record: git_serious_double_tap tracks its own branch (req-boot-bootstrap-stage0-3); git_serious is pinned at its v0.3.1 release (its release on the tap 0.7.1 fleet floor, tap#1760; from v0.3.0 its schedule targets this record's GitHub configuration).",
   "install": {
     "plugins": [
       {
@@ -40,8 +45,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/git-core-tap",
-          "rev": "v0.2.0",
-          "commit": "877f50940d31a39aa736ab1e52cfe76811962368"
+          "rev": "v0.2.1",
+          "commit": "fffdfbaaaa0776b2d0471867471b3563d9f59eba"
         }
       },
       {
@@ -50,8 +55,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/administrivia-tap",
-          "rev": "v0.4.0",
-          "commit": "8452d356284e4b9b9f47e2253a4dc1a36fad05ba"
+          "rev": "v0.4.2",
+          "commit": "130e4fddfac417843860c3ff3850cc20ad07bc06"
         }
       },
       {
@@ -60,8 +65,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/identity-core-tap",
-          "rev": "v0.2.0",
-          "commit": "3a6a695c4ef2b7f3149bd46684c6210b99d0836f"
+          "rev": "v0.2.1",
+          "commit": "c9ff3babf2f1d5dcb5bc5aa0d477540580589ef8"
         }
       },
       {
@@ -70,8 +75,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/compliance-core-tap",
-          "rev": "v0.9.1",
-          "commit": "e7b30df7fc244888d8df07201c51ba1849b30cd0"
+          "rev": "v0.9.3",
+          "commit": "0a1c25ab5747d93f412f42f118e3efb1f195bc14"
         }
       },
       {
@@ -80,8 +85,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/computing-core-tap",
-          "rev": "v0.13.0",
-          "commit": "273aeb91d879758692980d1fb8e8f7ccd1e69ff8"
+          "rev": "v0.13.1",
+          "commit": "b41a1daeaa3899820e00a826546485ec2ddbe2cb"
         }
       },
       {
@@ -90,8 +95,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/sigstore-core-tap",
-          "rev": "v0.6.0",
-          "commit": "f0d3e8a171cd754b0c2ea81cd1330be38888d210"
+          "rev": "v0.7.0",
+          "commit": "44fdadd5d8e8348a8d3c85ab49c3497c05539f30"
         }
       },
       {
@@ -100,8 +105,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/github-core-tap",
-          "rev": "v0.15.3",
-          "commit": "626d306e72bcea5147bd2ba4672230f7a28de684"
+          "rev": "v0.15.5",
+          "commit": "6b7d094106862dfe7dc9254bf317f1f4b063424b"
         }
       },
       {
@@ -110,8 +115,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/zizmor-tap",
-          "rev": "v0.4.0",
-          "commit": "cb4b49c16519e2e7e12b082aa5c157187e45c0bf"
+          "rev": "v0.4.1",
+          "commit": "8dc8620685ee65dc81921cf6e319a9e20751b978"
         }
       },
       {
@@ -120,8 +125,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/git-serious-tap",
-          "rev": "v0.3.0",
-          "commit": "06109455fa7ed9828765e2d060cdd335431fef7b"
+          "rev": "v0.3.1",
+          "commit": "a32ba33e14390b26073df75e942efff5df0cb45f"
         }
       },
       {

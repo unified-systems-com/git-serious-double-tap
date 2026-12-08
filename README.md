@@ -26,8 +26,9 @@ must be installed and seeded before this plugin (boot-profile order).
 
 ## Requires
 
-tap **0.6.4** or later, with git_serious 0.3.0 (and, in the boot records, github_core 0.15.3,
-administrivia 0.4.0, compliance_core 0.9.1 and zizmor 0.4.0). From v0.3.0 github_core's collector
+tap **0.7.1** or later, with git_serious 0.3.1 and zizmor 0.4.1 (and, in the boot records,
+github_core 0.15.5, administrivia 0.4.2 and compliance_core 0.9.3: every release on the tap 0.7.1
+fleet floor, tap#1760). From v0.3.0 github_core's collector
 is configurable: the `github_core:collector` envelope holds only the credential (token or App
 id/key), `app_slug` and `api_base_url`, and an envelope still carrying `owner`, `repos` or
 `initial_run_limit` is refused. Those moved to the GitHub run configuration the instance record
