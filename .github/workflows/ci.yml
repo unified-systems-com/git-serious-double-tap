@@ -25,10 +25,10 @@ jobs:
     permissions:
       contents: read
       security-events: write
-    # Pinned to unified-systems-com/tap v0.6.4 (85577c0c), the manifest floor: plugin-ci's harness
-    # is core at the floor tag, and the GRIFT and boot records here are written against 0.6.4
-    # (spine 2 / batch 2 headers; records that seed github_core's run configuration first).
-    # Renovate does not track this pin: move it with the floor.
-    uses: unified-systems-com/tap/.github/workflows/plugin-ci.yml@85577c0c3b2414da843ea72e54834b2ba097ef45
+    # Pinned to unified-systems-com/tap v0.7.1 (9556e367), the manifest floor: plugin-ci's harness
+    # is core at the floor tag, and the GRIFT and boot records here are written against 0.7.1
+    # (spine 2 / batch 2 headers, a record that declares the run configuration its schedule
+    # targets, the boot-record identity block of tap#1759). Move it with the floor.
+    uses: unified-systems-com/tap/.github/workflows/plugin-ci.yml@9556e3670b1bc90351bae0b89fd4bb5f6fc2e831
     with:
       plugin_slug: git_serious_double_tap

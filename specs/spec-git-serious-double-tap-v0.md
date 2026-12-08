@@ -454,6 +454,26 @@ records here pin those three releases by tag and commit; every other pin is unch
 - **Operators** remove `owner`, `repos` and `initial_run_limit` from the `github_core:collector`
   envelope; it holds only the credential (token or App id/key), `app_slug` and `api_base_url`.
 
+### Tap 0.7.1 Fleet Floor
+----
+*Not a requirement — what the tap 0.7.1 fleet pass (tap#1760) changed, so a reader of an older
+record knows why it no longer boots.*
+
+This plugin requires **tap 0.7.1** (`requires_tap = ">=0.7.1"`). It ships no models, migrations or
+collectors, so no code moves with the floor.
+
+- **Floors.** `tap-plugin.toml` states git_serious 0.3.1 and zizmor 0.4.1 as `min_version`, and
+  `pyproject.toml` floors `git-serious-tap` at 0.3.1: each is that plugin's release on the 0.7.1
+  floor.
+- **Boot records.** Both records carry the boot-record identity block (tap#1759) with `grid_id` and
+  `secret_key` from the environment, as core's own CI record does, and pin every dependency at its
+  0.7.1 fleet release by tag and commit: git_serious 0.3.1, zizmor 0.4.1, github_core 0.15.5,
+  administrivia 0.4.2, identity_core 0.2.1, git_core 0.2.1, compliance_core 0.9.3, computing_core
+  0.13.1 and sigstore_core 0.7.0. The instance record still tracks this plugin's own `main`
+  (DEV-PHASE).
+- **The tap-machinery projection** calls core's graph reads at `/api/tap_grid/` instead of the
+  `/api/v1/` transition path (tap#1797, `req-tap-api-core-routes`).
+
 ### Design Fundamentals
 ----
 *Not a requirement — the standing rationale behind req-git-serious-double-tap-page-strip, so the

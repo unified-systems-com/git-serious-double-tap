@@ -1,6 +1,6 @@
 manifest_version = "0"
 plugin_version = "0.3.0" # x-release-please-version
-requires_tap = ">=0.6.4"  # the releases this instance composes (git_serious 0.3.0, github_core 0.15.3, administrivia 0.4.0, compliance_core 0.9.1, zizmor 0.4.0) all require tap 0.6.4, the run report (tap#1447), and the demo strip reads collection jobs in its run vocabulary (status + conclusion); 0.6.0 also refuses GRIFT headers below the record floors (spine 2, batch 2) and a profile that seeds a schedule without the run configuration it targets (req-tap-cares-runconfig-seed-guard-3). This plugin ships no migrations and no collectors.
+requires_tap = ">=0.7.1"  # the fleet floor (tap#1760) and the boot-record identity block (tap#1759): the releases this instance composes (git_serious 0.3.1, github_core 0.15.5, administrivia 0.4.2, compliance_core 0.9.3, zizmor 0.4.1) all require tap 0.7.1; 0.6.4 brought the run report (tap#1447), and the demo strip reads collection jobs in its run vocabulary (status + conclusion); 0.6.0 also refuses GRIFT headers below the record floors (spine 2, batch 2) and a profile that seeds a schedule without the run configuration it targets (req-tap-cares-runconfig-seed-guard-3). This plugin ships no migrations and no collectors.
 slug = "git_serious_double_tap"
 name = "git-serious double-tap"
 description = "The unified-systems-com instance configuration for git-serious: the pages and panels specific to observing the organization that builds TAP. A double-tap plugin — one that introspects the TAP system itself."
@@ -9,8 +9,8 @@ description = "The unified-systems-com instance configuration for git-serious: t
 # edges. That is an INSTALL + SEED-ORDER dependency (pyproject `dependencies`; boot-profile
 # population order), not an import-time edge. See pyproject.toml.
 depends_on = [
-    { slug = "git_serious", min_version = "0.3.0", note = "The tap page mounts git_serious's panels by id (git-serious-double-tap#11); the strip links to git_serious's pages. 0.3.0 is the release whose schedule targets the GitHub run configuration the instance record declares (01a23a4b-1857-7880-a905-bcd1e13a0980); 0.2.0's schedule targets the not_configurable seed github_core 0.15.3 deletes." },
-    { slug = "zizmor", min_version = "0.3.0", note = "This instance seeds zizmor's pages and fires its collector after github_core, so the slug must resolve at boot — the record's cold-resolve gate checks exactly that. Offline and credential-free; its two non-validated crypto providers are waived in both records that install it. 0.3.0 is zizmor's first release on tap 0.6.4." },
+    { slug = "git_serious", min_version = "0.3.1", note = "The tap page mounts git_serious's panels by id (git-serious-double-tap#11); the strip links to git_serious's pages. 0.3.0 is the release whose schedule targets the GitHub run configuration the instance record declares (01a23a4b-1857-7880-a905-bcd1e13a0980); 0.2.0's schedule targets the not_configurable seed github_core 0.15.3 deletes. 0.3.1 is git_serious's release on the tap 0.7.1 floor (tap#1760), so it is this plugin's floor." },
+    { slug = "zizmor", min_version = "0.4.1", note = "This instance seeds zizmor's pages and fires its collector after github_core, so the slug must resolve at boot — the record's cold-resolve gate checks exactly that. Offline and credential-free; its two non-validated crypto providers are waived in both records that install it. 0.4.1 is zizmor's release on the tap 0.7.1 floor (tap#1760)." },
 ]
 
 # Pure configuration — no crypto, no native deps (spec-fips.md, req-tap-plugin-manifest-v0-fips).
@@ -29,9 +29,9 @@ tap_repository = "grift/tap-repository.grift.json"
 [[boot.records]]
 name = "git_serious_double_tap"
 description = "unified-systems-com instance of git-serious: the product's closure + the double-tap plugin, seeded in order, collector fired against the org, landing page pinned to /double-tap (web.landing_entity_id + web.landing_slug)."
-sha256 = "7fbd6384b661df5b2b4470d28dbb888137f770701a60e9ece761f325158bb0f8"
+sha256 = "b33b7a6dfc338379315c1a2487f2dee3e04459442b9c2d6ca1f8e624d4a7bfa8"
 
 [[boot.records]]
 name = "ci"
 description = "RESERVED NAME (req-boot-bootstrap-ci-record): the stack this plugin's own tests run in — depends_on closure + self, offline, credential-free. The consumer flips self to editable."
-sha256 = "5a13a1789211935100f2d1ad9af915aee0a615b91daad3bd5421ee492a128f2e"
+sha256 = "3b4c99493eae162b98b09442cdc3fca1326049ce523036ace9c339fe9823f2a5"
