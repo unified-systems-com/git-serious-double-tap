@@ -29,9 +29,9 @@ tap_repository = "grift/tap-repository.grift.json"
 [[boot.records]]
 name = "git_serious_double_tap"
 description = "unified-systems-com instance of git-serious: the product's closure + the double-tap plugin, seeded in order, collector fired against the org, landing page pinned to /double-tap (web.landing_entity_id + web.landing_slug)."
-sha256 = "b33b7a6dfc338379315c1a2487f2dee3e04459442b9c2d6ca1f8e624d4a7bfa8"
+sha256 = "ae21771d712dd4014d70212310991efa052915652ea4a05d550f6196e00c2c5b"
 
 [[boot.records]]
 name = "ci"
 description = "RESERVED NAME (req-boot-bootstrap-ci-record): the stack this plugin's own tests run in — depends_on closure + self, offline, credential-free. The consumer flips self to editable."
-sha256 = "6aa306fde09b76883056dbe4f3a15b002730c7e3da888b77ad8899042627e29d"
+sha256 = "9f2290628fb5fb36752c1ecc3341e4a7f481af51bd3190b0c5d201f4a42ea453"
