@@ -68,33 +68,4 @@ double-tap demo strip — req-git-serious-double-tap-page-strip. Text and symbol
   {% endif %}
 
 </section>
-{% if refresh_seconds %}
-<script>
-(function () {
-  // Same shape as the table panel (panel-table.js _startAutoRefresh): re-fetch this panel's
-  // fragment through the enclosing page slot's hx-get on a timer, with a refresh-now button.
-  // The strip is the only card panel today; when the mechanism graduates into tap_web this
-  // block goes with it (req-git-serious-double-tap-page-strip).
-  var root = document.currentScript && document.currentScript.closest("section.dts");
-  if (!root) return;
-  var slot = root.closest("[hx-get]");
-  var ui = root.querySelector("[data-dts-refresh-ui]");
-  var seconds = parseInt(root.getAttribute("data-dts-refresh") || "", 10);
-  if (!slot || !ui || !(seconds > 0) || typeof htmx === "undefined") return;
-  var btn = document.createElement("button");
-  btn.type = "button"; btn.className = "dts-refresh-btn"; btn.textContent = "\u21bb";
-  btn.setAttribute("aria-label", "Refresh now");
-  var left = document.createElement("span"); left.className = "dts-refresh-left";
-  ui.appendChild(btn); ui.appendChild(left);
-  var remaining = seconds;
-  var refresh = function () { btn.disabled = true; btn.textContent = "\u27f3"; htmx.ajax("GET", slot.getAttribute("hx-get"), { target: slot, swap: "innerHTML" }); };
-  var timer = setInterval(function () {
-    if (!document.contains(root)) { clearInterval(timer); return; }   // fragment replaced
-    remaining -= 1; left.textContent = remaining > 0 ? remaining + "s" : "";
-    if (remaining <= 0) { remaining = seconds; refresh(); }
-  }, 1000);
-  left.textContent = seconds + "s";
-  btn.addEventListener("click", refresh);
-})();
-</script>
-{% endif %}
+{# The refresh timer is static/git_serious_double_tap/js/demo-strip.js: tap 0.10 pages run no inline script. #}

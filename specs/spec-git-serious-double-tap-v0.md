@@ -474,6 +474,25 @@ collectors, so no code moves with the floor.
 - **The tap-machinery projection** calls core's graph reads at `/api/tap_grid/` instead of the
   `/api/v1/` transition path (tap#1797, `req-tap-api-core-routes`).
 
+### Tap 0.10 Fleet Floor
+----
+*Not a requirement — what the tap 0.10 fleet pass (tap#1760) changed, so a reader of an older
+record knows why it no longer boots.*
+
+This plugin requires **tap 0.10** (`requires_tap = ">=0.10.0-rc.3"`), which boots fresh grids only.
+It ships no models, migrations or collectors.
+
+- **Floors.** `tap-plugin.toml` states git_serious 0.4.0 and zizmor 0.5.0 as `min_version`, and
+  `pyproject.toml` floors `git-serious-tap` at 0.4.0 with the next minor as the cap.
+- **Boot records.** Both records state `install.offline: false` (0.10 has no default) and pin every
+  dependency at its release on tap 0.10 by tag and commit. The instance record's GitHub collection
+  configuration states `reconcile_authority: false` and `reconcile_budget: 0`: a run retires
+  nothing, as before the setting existed. The instance record still tracks this plugin's own
+  `main` (DEV-PHASE).
+- **The strip's refresh timer** is a static file (`static/git_serious_double_tap/js/demo-strip.js`)
+  that starts from the markup: 0.10 pages run no inline script, and a panel that arrives by htmx
+  cannot carry the page's nonce.
+
 ### Design Fundamentals
 ----
 *Not a requirement — the standing rationale behind req-git-serious-double-tap-page-strip, so the

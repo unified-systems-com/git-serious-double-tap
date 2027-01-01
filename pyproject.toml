@@ -24,9 +24,9 @@ dynamic = ["version"]
 # the GitHub run configuration the instance record declares; 0.2.0's schedule targets the
 # not_configurable seed github_core 0.15.3 deletes. FLOOR 0.3.1: git_serious's release on the tap
 # 0.7.1 fleet floor (tap#1760, the manifest's requires_tap). Both boot records pin exactly that
-# release.
+# release. FLOOR 0.4.0: its release on tap 0.10 (tap#1760), with the next minor as the cap.
 dependencies = [
-    "git-serious-tap>=0.3.1",
+    "git-serious-tap>=0.4.0,<0.5",
 ]
 
 [project.entry-points."tap.plugins"]

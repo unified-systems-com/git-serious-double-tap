@@ -22,6 +22,8 @@
       "description": "What this instance collects from GitHub: the three repositories the shared github_core:collector envelope named before github_core 0.15.3 moved the scope out of the envelope, with github_core's old default initial_run_limit (10). Both the boot fire and git-serious's ten-minute schedule (git_serious grift/schedule.grift.json) run this configuration.",
       "secret": "github_core:collector",
       "enabled": true,
+      "reconcile_authority": false,
+      "reconcile_budget": 0,
       "settings": {
         "scope": {
           "by": "repositories",
@@ -38,6 +40,7 @@
   ],
   "description": "git-serious double-tap — the unified-systems-com INSTANCE composition: git-serious (the product, plan/product-map.md) plus the double-tap plugin that holds only what is specific to observing the organization that builds TAP. Installs the product's closure exactly as git-serious's own record does (git_core first, then identity_core, github_core, administrivia at the same pins; git_serious from its repo), then the instance plugin; declares the GitHub collector's run configuration (`configurations`, github_core >= 0.15.3: the collector is configurable, so the configuration is the profile's, not a plugin seed) under the entity_id git_serious's schedule targets, then seeds the product's pages, then the instance's; fires the github_core collector against unified-systems-com. The landing page is decided HERE, by the operator, per req-web-page-landing: web pins the /double-tap page by entity id with its slug as a verified assertion — git-serious alone lands on /git-serious, this composition lands on /double-tap. DEV-PHASE record: git_serious_double_tap tracks its own branch (req-boot-bootstrap-stage0-3); git_serious is pinned at its v0.3.1 release (its release on the tap 0.7.1 fleet floor, tap#1760; from v0.3.0 its schedule targets this record's GitHub configuration).",
   "install": {
+    "offline": false,
     "plugins": [
       {
         "slug": "git_core",
@@ -45,8 +48,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/git-core-tap",
-          "rev": "v0.2.1",
-          "commit": "fffdfbaaaa0776b2d0471867471b3563d9f59eba"
+          "rev": "v0.3.0",
+          "commit": "d84650037a68e6d547689f0b8be2d182ca70c258"
         }
       },
       {
@@ -55,8 +58,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/administrivia-tap",
-          "rev": "v0.4.2",
-          "commit": "130e4fddfac417843860c3ff3850cc20ad07bc06"
+          "rev": "v0.5.1",
+          "commit": "70843b9dca3a6b69716d3e7fe0e1986009a95a4d"
         }
       },
       {
@@ -65,8 +68,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/identity-core-tap",
-          "rev": "v0.2.1",
-          "commit": "c9ff3babf2f1d5dcb5bc5aa0d477540580589ef8"
+          "rev": "v0.3.0",
+          "commit": "8f77a10c19c89c20b67cb742fa6606713b4a4cb2"
         }
       },
       {
@@ -75,8 +78,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/compliance-core-tap",
-          "rev": "v0.9.3",
-          "commit": "0a1c25ab5747d93f412f42f118e3efb1f195bc14"
+          "rev": "v0.10.1",
+          "commit": "dacddb07156083e1d987dca3d04d70eeabc5818e"
         }
       },
       {
@@ -85,8 +88,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/computing-core-tap",
-          "rev": "v0.13.1",
-          "commit": "b41a1daeaa3899820e00a826546485ec2ddbe2cb"
+          "rev": "v0.18.0",
+          "commit": "66f81fe532b991ac6ebaa2c79b1322156a923574"
         }
       },
       {
@@ -95,8 +98,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/sigstore-core-tap",
-          "rev": "v0.7.0",
-          "commit": "44fdadd5d8e8348a8d3c85ab49c3497c05539f30"
+          "rev": "v0.8.0",
+          "commit": "151781cd14a5108b630e0e69cab004558abb412d"
         }
       },
       {
@@ -105,8 +108,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/github-core-tap",
-          "rev": "v0.15.5",
-          "commit": "6b7d094106862dfe7dc9254bf317f1f4b063424b"
+          "rev": "v0.16.0",
+          "commit": "42bbeb02ea87b633847697635419b0fe20308f84"
         }
       },
       {
@@ -115,8 +118,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/zizmor-tap",
-          "rev": "v0.4.1",
-          "commit": "8dc8620685ee65dc81921cf6e319a9e20751b978"
+          "rev": "v0.5.0",
+          "commit": "ddfc6829f64dd427ad883ed19e186df6acc2a105"
         }
       },
       {
@@ -125,8 +128,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/git-serious-tap",
-          "rev": "v0.3.1",
-          "commit": "a32ba33e14390b26073df75e942efff5df0cb45f"
+          "rev": "v0.4.0",
+          "commit": "d8a071acc6dba31faab79aca33365357045ff36b"
         }
       },
       {

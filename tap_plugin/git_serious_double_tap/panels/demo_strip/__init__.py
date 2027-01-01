@@ -237,7 +237,7 @@ class DemoStripPanelType:
     label: ClassVar[str] = "double-tap demo strip"
     view: ClassVar[str] = "git_serious_double_tap/panels/demo_strip.html"
     css: ClassVar[list[str]] = ["git_serious_double_tap/css/demo_strip.css"]
-    js: ClassVar[list[str]] = []
+    js: ClassVar[list[str]] = ["git_serious_double_tap/js/demo-strip.js"]
     config_defaults: ClassVar[dict[str, Any]] = {}
 
     @classmethod
