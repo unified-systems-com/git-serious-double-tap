@@ -26,9 +26,11 @@ must be installed and seeded before this plugin (boot-profile order).
 
 ## Requires
 
-tap **0.7.1** or later, with git_serious 0.3.1 and zizmor 0.4.1 (and, in the boot records,
-github_core 0.15.5, administrivia 0.4.2 and compliance_core 0.9.3: every release on the tap 0.7.1
-fleet floor, tap#1760). From v0.3.0 github_core's collector
+tap **0.10** (`>=0.10.0-rc.3`), with git_serious 0.4.0 and zizmor 0.5.0 (and, in the boot records,
+github_core 0.16.0, compliance_core 0.10.1 and the rest: every pin is that plugin's release on
+tap 0.10, tap#1760). tap 0.10 boots fresh grids only. Both records state `install.offline`, and the
+GitHub collection configuration states that a run retires nothing (`reconcile_authority: false`,
+`reconcile_budget: 0`), which is what a run did before the setting existed. From v0.3.0 github_core's collector
 is configurable: the `github_core:collector` envelope holds only the credential (token or App
 id/key), `app_slug` and `api_base_url`, and an envelope still carrying `owner`, `repos` or
 `initial_run_limit` is refused. Those moved to the GitHub run configuration the instance record
