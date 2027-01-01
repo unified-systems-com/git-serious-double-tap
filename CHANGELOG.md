@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.4.0](https://github.com/unified-systems-com/git-serious-double-tap/compare/v0.3.1...v0.4.0) (2027-01-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* requires tap 0.10, which boots fresh grids only. A grid built by an earlier tap must be rebuilt.
+
+### Bug Fixes
+
+* run on tap 0.10 ([8bcd088](https://github.com/unified-systems-com/git-serious-double-tap/commit/8bcd0882a165bc04766dcce26c657623c4508ba9))
+
 ## [0.3.1](https://github.com/unified-systems-com/git-serious-double-tap/compare/v0.3.0...v0.3.1) (2026-12-08)
 
 
